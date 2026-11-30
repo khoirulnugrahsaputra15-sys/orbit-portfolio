@@ -1,4 +1,4 @@
-# Orbit Portfolio
+# Orbit Portofolio
 
 Portofolio personal satu halaman dengan React, Tailwind CSS, Framer Motion, dan Vite.
 
