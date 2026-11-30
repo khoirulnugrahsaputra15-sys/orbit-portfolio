@@ -35,6 +35,7 @@ function App() {
   const [tab, setTab] = useState('Projects')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [sent, setSent] = useState(false)
+  const [starsCollected, setStarsCollected] = useState(0)
   const [activeSection, setActiveSection] = useState('home')
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'dark')
   const { scrollYProgress } = useScroll()
@@ -67,6 +68,9 @@ function App() {
 
   const nav = [['home', 'Beranda'], ['tentang', 'Tentang'], ['portfolio', 'Portofolio'], ['kontak', 'Kontak']]
   const closeMenu = () => setMobileOpen(false)
+  const starMessage = starsCollected >= 5
+    ? 'Misi selesai! Kamu penjelajah galaksi. ✨'
+    : ['Klik bintang untuk mulai misi kecil.', 'Bintang pertama masuk orbit!', 'Sinyalmu makin kuat!', 'Galaksinya makin terang ✨', 'Tinggal satu bintang lagi...'][starsCollected]
   const handleSubmit = (event) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -79,6 +83,18 @@ function App() {
   return <>
     <motion.div aria-hidden="true" className="scroll-progress" style={{ scaleX: scrollProgress }} />
     <div className="space-bg"><div className="nebula-orb nebula-one"/><div className="nebula-orb nebula-two"/><div className="grid-floor" /></div>
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2 sm:bottom-7 sm:right-7">
+      <AnimatePresence mode="wait">
+        <motion.p key={starMessage} initial={{ opacity: 0, y: 8, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -5 }} className="glass max-w-[230px] rounded-2xl px-4 py-2.5 text-right text-[11px] text-slate-300 shadow-xl">
+          {starMessage}
+        </motion.p>
+      </AnimatePresence>
+      <motion.button type="button" whileHover={{ y: -3, scale: 1.035 }} whileTap={{ scale: .96 }} onClick={() => setStarsCollected((count) => Math.min(count + 1, 5))} aria-label={`Mini misi: ${starsCollected} dari 5 bintang terkumpul, klik untuk menangkap bintang`} className="glass blue-glow flex items-center gap-3 rounded-full border border-blue-300/20 px-3 py-2.5 text-left text-white">
+        <motion.span key={starsCollected} initial={{ rotate: -35, scale: .7 }} animate={{ rotate: 0, scale: 1 }} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-500/15 text-amber-200"><Sparkles size={17}/></motion.span>
+        <span className="hidden sm:block"><span className="block text-[9px] uppercase tracking-[.18em] text-slate-400">Mini misi</span><span className="block text-xs font-bold">Tangkap 5 bintang</span></span>
+        <span className="mono min-w-10 rounded-full border border-white/10 px-2.5 py-1 text-center text-[11px] font-bold text-blue-200">{Math.min(starsCollected, 5)}/5</span>
+      </motion.button>
+    </div>
     <header className="fixed left-1/2 top-4 z-50 w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2">
       <nav className="nav-glow flex items-center justify-between rounded-full border border-blue-300/15 bg-[#0a1020]/80 px-4 py-2.5 backdrop-blur-2xl sm:px-5" aria-label="Navigasi utama">
         <a href="#home" onClick={closeMenu} className="flex items-center gap-2 text-sm font-extrabold tracking-tight text-white"><span className="grid h-8 w-8 place-items-center rounded-full bg-blue-500/15 text-blue-300"><Atom size={17} /></span><span>khoirul<span className="text-blue-400">.dev</span></span></a>
