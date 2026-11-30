@@ -13,7 +13,7 @@ const certificates = [
   { title: 'Ketua Panitia Latihan Kader ke-XXI', issuer: 'HIMA Forka · Sertifikat Penghargaan', image: `${import.meta.env.BASE_URL}images/sertifikat-penghargaan-latihan-kader.png` },
 ]
 const technologies = [
-  { name: 'React', type: 'Frontend', icon: '⚛' }, { name: 'JavaScript', type: 'Language', icon: 'JS' }, { name: 'Tailwind CSS', type: 'Styling', icon: '✳' }, { name: 'Framer Motion', type: 'Animation', icon: '◈' }, { name: 'Git & GitHub', type: 'Collaboration', icon: '⌘' }, { name: 'Figma', type: 'Design', icon: '◉' },
+  { name: 'React', type: 'Frontend', icon: '⚛' }, { name: 'JavaScript', type: 'Language', icon: 'JS' }, { name: 'Tailwind CSS', type: 'Styling', icon: '✳' }, { name: 'Git & GitHub', type: 'Collaboration', icon: '⌘' }, { name: 'Figma', type: 'Design', icon: '◉' },
 ]
 const education = [
   { date: '2024 — Sekarang', title: 'Informatika', place: 'Universitas Teknologi Digital Indonesia', icon: GraduationCap },
