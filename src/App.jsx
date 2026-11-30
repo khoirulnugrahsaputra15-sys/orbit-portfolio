@@ -101,7 +101,7 @@ function App() {
           <p className="hero-subtitle mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-50/75 sm:text-base">Merancang, mencoba, dan mengubah ide menjadi pengalaman digital yang bermanfaat.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3"><a href="#portfolio" className="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-[0_0_32px_rgba(44,103,237,.4)] transition hover:-translate-y-0.5 hover:bg-blue-500">Lihat portfolio <ArrowDownRight size={16} className="transition group-hover:translate-x-0.5 group-hover:translate-y-0.5"/></a><a href="#tentang" className="rounded-full border border-white/25 bg-slate-950/20 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white/50 hover:bg-white/10">Kenal lebih dekat</a></div>
         </motion.div>
-        <motion.div className="absolute bottom-12 flex flex-col items-center gap-2 text-[9px] uppercase tracking-[.28em] text-slate-500" animate={{ y: [0, 7, 0] }} transition={{ duration: 2, repeat: Infinity }}>Gulir untuk menjelajah <ArrowDown size={14} /></motion.div>
+        <motion.div className="absolute bottom-12 z-10 flex flex-col items-center gap-2 text-[9px] uppercase tracking-[.28em] text-slate-500" animate={{ y: [0, 7, 0] }} transition={{ duration: 2, repeat: Infinity }}>Gulir untuk menjelajah <ArrowDown size={14} /></motion.div>
         <div className="mono absolute bottom-12 right-7 hidden text-[9px] tracking-[.15em] text-slate-600 lg:block">01 / 04</div>
       </section>
 
