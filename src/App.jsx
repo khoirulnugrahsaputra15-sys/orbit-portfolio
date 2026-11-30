@@ -1,0 +1,148 @@
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Atom, Award, BriefcaseBusiness, Check, ChevronRight, Code2, Download, ExternalLink, Github, GraduationCap, Instagram, Layers3, Linkedin, Mail, Menu, Rocket, Send, Sparkles, X } from 'lucide-react'
+
+const roles = ['Junior Developer', 'Tech Enthusiast', 'Creative Problem Solver']
+const tabs = ['Projects', 'Certificates', 'Tech Stack']
+const projects = [
+  { title: 'Orbit Finance', kind: 'Web App · UI/UX', image: 'photo-1460925895917-afdab827c52f', description: 'Dashboard keuangan yang membantu pengguna memahami alur pengeluaran dengan lebih jelas.', tags: ['React', 'Tailwind'], link: 'https://github.com/yourusername/orbit-finance' },
+  { title: 'GreenSpace', kind: 'Landing Page · Sustainability', image: 'photo-1470071459604-3b5ec3a7fe05', description: 'Pengalaman digital untuk komunitas yang ingin hidup lebih dekat dengan alam.', tags: ['React', 'Framer Motion'], link: 'https://github.com/yourusername/greenspace' },
+  { title: 'StudyFlow', kind: 'Productivity · Education', image: 'photo-1456324504439-367cee3b3c32', description: 'Ruang belajar digital untuk merencanakan tugas dan menjaga progres tetap terarah.', tags: ['JavaScript', 'CSS'], link: 'https://github.com/yourusername/studyflow' },
+]
+const certificates = [
+  { title: 'Sertifikat Kompetensi', issuer: 'Nama penyelenggara · Tahun', icon: Award, href: '#kontak' },
+  { title: 'Sertifikat Kegiatan', issuer: 'Nama kegiatan · Tahun', icon: Sparkles, href: '#kontak' },
+  { title: 'Kursus Teknologi', issuer: 'Nama platform · Tahun', icon: Code2, href: '#kontak' },
+]
+const technologies = [
+  { name: 'React', type: 'Frontend', icon: '⚛' }, { name: 'JavaScript', type: 'Language', icon: 'JS' }, { name: 'Tailwind CSS', type: 'Styling', icon: '✳' }, { name: 'Framer Motion', type: 'Animation', icon: '◈' }, { name: 'Git & GitHub', type: 'Collaboration', icon: '⌘' }, { name: 'Figma', type: 'Design', icon: '◉' },
+]
+const education = [
+  { date: '20XX — Sekarang', title: 'Nama Program Studi', place: 'Nama Universitas · Semester berjalan', icon: GraduationCap },
+  { date: '20XX — 20XX', title: 'Nama Sekolah', place: 'Pendidikan sebelumnya', icon: Layers3 },
+]
+const experience = [
+  { date: '2025 — Sekarang', title: 'Junior Developer', place: 'Proyek Mandiri · Frontend', icon: BriefcaseBusiness },
+  { date: '20XX — 20XX', title: 'Anggota / Relawan', place: 'Nama organisasi atau kegiatan', icon: Sparkles },
+]
+
+function Reveal({ children, className = '', delay = 0, id }) {
+  return <motion.div id={id} className={className} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
+}
+function SectionTitle({ eyebrow, title, note }) {
+  return <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="mono mb-3 text-[10px] uppercase tracking-[.28em] text-blue-300">{eyebrow}</p><h2 className="text-3xl font-extrabold tracking-[-.05em] text-white sm:text-4xl">{title}</h2></div>{note && <p className="max-w-sm text-sm leading-6 text-slate-400">{note}</p>}</div>
+}
+function App() {
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [typed, setTyped] = useState('')
+  const [tab, setTab] = useState('Projects')
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+
+  useEffect(() => {
+    const role = roles[roleIndex]
+    let index = 0
+    const timer = setInterval(() => {
+      index += 1
+      setTyped(role.slice(0, index))
+      if (index >= role.length) {
+        clearInterval(timer)
+        setTimeout(() => setRoleIndex((current) => (current + 1) % roles.length), 1700)
+      }
+    }, 85)
+    return () => clearInterval(timer)
+  }, [roleIndex])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) setActiveSection(entry.target.id) }), { rootMargin: '-35% 0px -55% 0px' })
+    document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  const nav = [['home', 'Beranda'], ['tentang', 'Tentang'], ['portfolio', 'Portfolio'], ['kontak', 'Kontak']]
+  const closeMenu = () => setMobileOpen(false)
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const subject = encodeURIComponent(`Pesan portfolio dari ${form.get('name')}`)
+    const body = encodeURIComponent(`Nama: ${form.get('name')}\nEmail: ${form.get('email')}\n\n${form.get('message')}`)
+    setSent(true)
+    window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`
+  }
+
+  return <>
+    <div className="space-bg"><div className="grid-floor" /></div>
+    <header className="fixed left-1/2 top-4 z-50 w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2">
+      <nav className="nav-glow flex items-center justify-between rounded-full border border-blue-300/15 bg-[#0a1020]/80 px-4 py-2.5 backdrop-blur-2xl sm:px-5" aria-label="Navigasi utama">
+        <a href="#home" onClick={closeMenu} className="flex items-center gap-2 text-sm font-extrabold tracking-tight text-white"><span className="grid h-8 w-8 place-items-center rounded-full bg-blue-500/15 text-blue-300"><Atom size={17} /></span><span>nama<span className="text-blue-400">.dev</span></span></a>
+        <div className="hidden items-center gap-1 md:flex">{nav.map(([id, label]) => <a key={id} href={`#${id}`} className={`rounded-full px-4 py-2 text-xs transition ${activeSection === id ? 'bg-blue-500/15 text-blue-200' : 'text-slate-400 hover:text-white'}`}>{label}</a>)}</div>
+        <a className="hidden items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-[0_0_25px_rgba(44,103,237,.32)] transition hover:bg-blue-500 sm:flex" href="#kontak">Mari terhubung <ArrowUpRight size={14} /></a>
+        <button className="grid h-9 w-9 place-items-center rounded-full text-slate-200 md:hidden" aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'} onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X size={19} /> : <Menu size={19} />}</button>
+      </nav>
+      <AnimatePresence>{mobileOpen && <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="glass mt-2 rounded-2xl p-2 md:hidden">{nav.map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu} className="block rounded-xl px-4 py-3 text-sm text-slate-200 hover:bg-white/5">{label}</a>)}</motion.div>}</AnimatePresence>
+    </header>
+
+    <main>
+      <section id="home" className="relative mx-auto flex min-h-[760px] max-w-6xl scroll-mt-24 flex-col items-center justify-center overflow-hidden px-6 pb-24 pt-36 text-center sm:min-h-[850px]">
+        <motion.div className="pointer-events-none absolute left-1/2 top-[18%] -z-0 h-[410px] w-[410px] -translate-x-1/2 rounded-full border border-blue-300/[.08]" animate={{ rotate: 360 }} transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}><span className="absolute left-[7%] top-[18%] h-2 w-2 rounded-full bg-blue-300 shadow-[0_0_18px_5px_rgba(83,139,255,.5)]" /><span className="absolute bottom-[10%] right-[15%] h-1.5 w-1.5 rounded-full bg-violet-300 shadow-[0_0_14px_4px_rgba(178,125,255,.5)]" /></motion.div>
+        <motion.div className="relative z-10" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>
+          <div className="mx-auto mb-7 flex w-fit items-center gap-2 rounded-full border border-blue-300/15 bg-blue-400/[.06] px-3.5 py-2 text-[10px] uppercase tracking-[.16em] text-blue-200"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-blue-400" /></span>Terbuka untuk kesempatan baru</div>
+          <p className="mono mb-2 text-xs tracking-[.18em] text-slate-400">HALO, SAYA</p>
+          <h1 className="glow-text text-6xl font-extrabold tracking-[-.075em] text-white sm:text-8xl lg:text-[110px]">Nama Kamu<span className="text-blue-500">.</span></h1>
+          <div className="mt-5 flex h-9 items-center justify-center text-lg font-semibold text-slate-300 sm:text-2xl"><span>{typed}</span><span className="ml-1 inline-block h-6 w-[2px] animate-pulse bg-blue-400" /></div>
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">Saya membangun pengalaman digital yang bermanfaat, satu baris kode dan satu ide pada satu waktu.</p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3"><a href="#portfolio" className="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_0_32px_rgba(44,103,237,.3)] transition hover:-translate-y-0.5 hover:bg-blue-500">Jelajahi karya <ArrowDownRight size={16} className="transition group-hover:translate-x-0.5 group-hover:translate-y-0.5" /></a><a href="#tentang" className="rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-white/25 hover:text-white">Kenal lebih dekat</a></div>
+        </motion.div>
+        <motion.div className="absolute bottom-12 flex flex-col items-center gap-2 text-[9px] uppercase tracking-[.28em] text-slate-500" animate={{ y: [0, 7, 0] }} transition={{ duration: 2, repeat: Infinity }}>Gulir untuk menjelajah <ArrowDown size={14} /></motion.div>
+        <div className="mono absolute bottom-12 right-7 hidden text-[9px] tracking-[.15em] text-slate-600 lg:block">01 / 04</div>
+      </section>
+
+      <section id="tentang" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-24 sm:py-32">
+        <Reveal><SectionTitle eyebrow="01 — Tentang saya" title="Sedikit tentang saya" note="Sedang bertumbuh, terus belajar, dan senang mengubah ide menjadi sesuatu yang bisa digunakan." /></Reveal>
+        <div className="grid gap-6 lg:grid-cols-[.78fr_1.22fr]">
+          <Reveal className="glass blue-glow relative overflow-hidden rounded-3xl p-5 sm:p-7">
+            <div className="absolute -right-14 -top-14 h-48 w-48 rounded-full bg-blue-500/15 blur-3xl" />
+            <div className="relative mx-auto aspect-[4/4.2] max-w-[330px] overflow-hidden rounded-2xl sm:aspect-[4/4.6]">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85" alt="Foto profil portrait" className="h-full w-full object-cover object-center" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080c16]/95 via-transparent to-blue-950/10" />
+              <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/10 bg-[#080c16]/70 p-4 backdrop-blur-lg"><p className="text-xl font-extrabold text-white">Nama Kamu</p><p className="mt-1 text-xs text-slate-300">Mahasiswa · Calon Developer</p><div className="mt-3 flex items-center gap-2 text-[10px] text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Siap berkolaborasi</div></div>
+            </div>
+            <div className="mt-5 flex items-center justify-between px-1"><span className="mono text-[9px] uppercase tracking-[.18em] text-slate-500">Berkarya dari Indonesia</span><span className="flex gap-2"><a aria-label="GitHub" className="rounded-full border border-white/10 p-2 text-slate-400 transition hover:border-blue-400/40 hover:text-white" href="https://github.com/yourusername"><Github size={15} /></a><a aria-label="LinkedIn" className="rounded-full border border-white/10 p-2 text-slate-400 transition hover:border-blue-400/40 hover:text-white" href="https://linkedin.com/in/yourusername"><Linkedin size={15} /></a><a aria-label="Instagram" className="rounded-full border border-white/10 p-2 text-slate-400 transition hover:border-blue-400/40 hover:text-white" href="https://instagram.com/yourusername"><Instagram size={15} /></a></span></div>
+          </Reveal>
+          <div className="flex flex-col gap-6">
+            <Reveal delay={.08} className="glass rounded-3xl p-6 sm:p-8"><p className="mb-3 text-sm font-bold text-blue-200">Merancang. Mencoba. Bertumbuh.</p><p className="text-sm leading-7 text-slate-400">Saya tertarik pada pengembangan web, desain antarmuka, dan teknologi yang membantu menyelesaikan masalah nyata. Saat ini saya mengembangkan kemampuan melalui proyek, pembelajaran mandiri, dan kolaborasi.</p><p className="mt-3 text-sm leading-7 text-slate-400">Portofolio ini juga menjadi tempat untuk menunjukkan karya, sertifikat kompetensi, dan bukti kegiatan yang relevan. Ganti bagian bertanda contoh dengan informasi dan tautan milikmu.</p></Reveal>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Reveal delay={.12} className="glass rounded-3xl p-5 sm:p-6"><div className="mb-5 flex items-center gap-2"><GraduationCap size={17} className="text-blue-300"/><h3 className="text-sm font-bold text-white">Pendidikan</h3></div><div className="space-y-5">{education.map(({ date, title, place }) => <div key={title} className="border-l border-blue-400/25 pl-3"><p className="mono text-[9px] text-blue-300">{date}</p><p className="mt-1 text-xs font-bold text-slate-200">{title}</p><p className="mt-1 text-[10px] leading-5 text-slate-500">{place}</p></div>)}</div></Reveal>
+              <Reveal delay={.18} className="glass rounded-3xl p-5 sm:p-6"><div className="mb-5 flex items-center gap-2"><BriefcaseBusiness size={16} className="text-blue-300"/><h3 className="text-sm font-bold text-white">Pengalaman</h3></div><div className="space-y-5">{experience.map(({ date, title, place }) => <div key={title} className="border-l border-blue-400/25 pl-3"><p className="mono text-[9px] text-blue-300">{date}</p><p className="mt-1 text-xs font-bold text-slate-200">{title}</p><p className="mt-1 text-[10px] leading-5 text-slate-500">{place}</p></div>)}</div></Reveal>
+            </div>
+            <Reveal delay={.2} className="grid grid-cols-3 gap-3"><div className="glass rounded-2xl p-4 text-center"><p className="text-2xl font-extrabold text-white">03<span className="text-blue-400">+</span></p><p className="mt-1 text-[9px] uppercase tracking-[.13em] text-slate-500">Project</p></div><div className="glass rounded-2xl p-4 text-center"><p className="text-2xl font-extrabold text-white">06<span className="text-blue-400">+</span></p><p className="mt-1 text-[9px] uppercase tracking-[.13em] text-slate-500">Teknologi</p></div><div className="glass rounded-2xl p-4 text-center"><p className="text-2xl font-extrabold text-white">100<span className="text-blue-400">%</span></p><p className="mt-1 text-[9px] uppercase tracking-[.13em] text-slate-500">Semangat</p></div></Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-24 sm:py-32">
+        <Reveal><SectionTitle eyebrow="02 — Portfolio" title="Ruang untuk berkarya" note="Proyek, sertifikat, dan teknologi yang saya pelajari. Tautkan setiap bukti agar mudah ditinjau." /></Reveal>
+        <Reveal delay={.06} className="mb-7 flex w-fit flex-wrap gap-1 rounded-full border border-white/[.08] bg-white/[.025] p-1.5">{tabs.map((item) => <button key={item} onClick={() => setTab(item)} className={`rounded-full px-4 py-2.5 text-xs font-semibold transition ${tab === item ? 'bg-blue-600 text-white shadow-[0_0_22px_rgba(44,103,237,.24)]' : 'text-slate-400 hover:text-white'}`}>{item}</button>)}</Reveal>
+        <AnimatePresence mode="wait"><motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .25 }}>
+          {tab === 'Projects' && <div className="grid gap-5 md:grid-cols-3">{projects.map((project, index) => <motion.article key={project.title} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .08 }} className="glass group overflow-hidden rounded-3xl"><div className="relative h-48 overflow-hidden"><img src={`https://images.unsplash.com/${project.image}?auto=format&fit=crop&w=900&q=80`} alt={`Ilustrasi ${project.title}`} className="h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-95"/><div className="absolute inset-0 bg-gradient-to-t from-[#0b0f1b] to-transparent"/><span className="absolute right-4 top-4 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 text-[9px] text-white backdrop-blur">0{index + 1} / Project</span></div><div className="p-5"><p className="mono text-[9px] uppercase tracking-[.15em] text-blue-300">{project.kind}</p><div className="mt-2 flex items-center justify-between"><h3 className="text-lg font-bold text-white">{project.title}</h3><a aria-label={`Lihat ${project.title} di GitHub`} href={project.link} className="rounded-full border border-white/10 p-2 text-slate-400 transition hover:border-blue-400/40 hover:text-blue-200"><ArrowUpRight size={15}/></a></div><p className="mt-2 min-h-[44px] text-xs leading-5 text-slate-400">{project.description}</p><div className="mt-4 flex gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full bg-white/[.05] px-2.5 py-1.5 text-[9px] text-slate-400">{tag}</span>)}</div></div></motion.article>)}</div>}
+          {tab === 'Certificates' && <div className="grid gap-4 md:grid-cols-3">{certificates.map(({ title, issuer, icon: Icon }, index) => <a key={title} href="#kontak" className="glass group rounded-3xl p-6 transition hover:-translate-y-1 hover:border-blue-300/25"><div className="flex items-start justify-between"><span className="grid h-11 w-11 place-items-center rounded-2xl border border-blue-300/15 bg-blue-500/10 text-blue-300"><Icon size={20}/></span><span className="mono text-[9px] text-slate-600">0{index + 1}</span></div><h3 className="mt-7 text-base font-bold text-white">{title}</h3><p className="mt-1 text-xs text-slate-500">{issuer}</p><div className="mt-6 flex items-center gap-2 text-[10px] font-semibold text-blue-300">Tambahkan tautan bukti <ArrowUpRight size={13} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></div></a>)}</div>}
+          {tab === 'Tech Stack' && <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{technologies.map((technology, index) => <motion.div key={technology.name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .05 }} className="glass flex items-center gap-4 rounded-2xl p-4"><span className="grid h-12 w-12 place-items-center rounded-xl bg-blue-500/10 font-bold text-blue-200">{technology.icon}</span><span><span className="block text-sm font-bold text-white">{technology.name}</span><span className="mt-1 block text-[10px] text-slate-500">{technology.type}</span></span><Check size={14} className="ml-auto text-blue-400/60"/></motion.div>)}</div>}
+        </motion.div></AnimatePresence>
+        <Reveal delay={.12} className="mt-7 flex flex-col items-start justify-between gap-4 rounded-3xl border border-blue-300/10 bg-blue-500/[.045] p-5 sm:flex-row sm:items-center sm:p-6"><div className="flex gap-3"><div className="mt-0.5 text-blue-300"><Github size={19}/></div><div><h3 className="text-sm font-bold text-white">Bukti karya & kegiatan</h3><p className="mt-1 max-w-xl text-xs leading-5 text-slate-400">Sertakan repository GitHub, sertifikat kompetensi, dan tautan bukti kegiatan yang relevan dengan bidang studi.</p></div></div><a href="https://github.com/yourusername" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-blue-300/20 px-4 py-2.5 text-[10px] font-bold text-blue-200 transition hover:bg-blue-500/10">Buka GitHub <ExternalLink size={12}/></a></Reveal>
+      </section>
+
+      <section id="kontak" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-24 sm:py-32">
+        <Reveal><SectionTitle eyebrow="03 — Kontak" title="Punya ide? Mari bicara." note="Terbuka untuk kolaborasi, kegiatan, dan kesempatan belajar bersama." /></Reveal>
+        <div className="grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
+          <Reveal className="glass relative overflow-hidden rounded-3xl p-6 sm:p-8"><div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-blue-500/15 blur-3xl"/><div className="relative"><div className="mb-7 grid h-12 w-12 place-items-center rounded-2xl border border-blue-300/20 bg-blue-500/10 text-blue-300"><Mail size={21}/></div><h3 className="text-xl font-extrabold text-white">Mari mulai percakapan</h3><p className="mt-3 text-sm leading-6 text-slate-400">Kirim pesan atau temukan saya di media sosial. Saya akan berusaha membalas secepatnya.</p><a href="mailto:hello@example.com" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 hover:text-blue-200">hello@example.com <ArrowUpRight size={14}/></a><div className="my-7 h-px bg-white/[.08]"/><p className="mono mb-4 text-[9px] uppercase tracking-[.2em] text-slate-500">Temukan saya di</p><div className="flex gap-2"><a aria-label="GitHub" href="https://github.com/yourusername" className="rounded-xl border border-white/10 p-3 text-slate-400 transition hover:border-blue-400/30 hover:text-white"><Github size={17}/></a><a aria-label="LinkedIn" href="https://linkedin.com/in/yourusername" className="rounded-xl border border-white/10 p-3 text-slate-400 transition hover:border-blue-400/30 hover:text-white"><Linkedin size={17}/></a><a aria-label="Instagram" href="https://instagram.com/yourusername" className="rounded-xl border border-white/10 p-3 text-slate-400 transition hover:border-blue-400/30 hover:text-white"><Instagram size={17}/></a></div></div></Reveal>
+          <Reveal delay={.08} className="glass rounded-3xl p-6 sm:p-8"><form className="space-y-5" onSubmit={handleSubmit}><div className="grid gap-5 sm:grid-cols-2"><label className="block"><span className="mb-2 block text-xs font-semibold text-slate-300">Nama</span><input required name="name" className="input-dark text-sm" placeholder="Nama kamu"/></label><label className="block"><span className="mb-2 block text-xs font-semibold text-slate-300">Email</span><input required name="email" type="email" className="input-dark text-sm" placeholder="nama@email.com"/></label></div><label className="block"><span className="mb-2 block text-xs font-semibold text-slate-300">Pesan</span><textarea required name="message" rows="5" className="input-dark resize-none text-sm" placeholder="Ceritakan ide atau rencana kolaborasimu..."/></label><div className="flex flex-wrap items-center justify-between gap-3"><p className="text-[10px] leading-5 text-slate-500">Form akan membuka aplikasi email di perangkatmu.</p><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-[0_0_22px_rgba(44,103,237,.23)] transition hover:bg-blue-500">{sent ? 'Email disiapkan' : 'Kirim pesan'}{sent ? <Check size={14}/> : <Send size={14}/>}</button></div></form></Reveal>
+        </div>
+      </section>
+    </main>
+
+    <footer className="mx-auto max-w-6xl px-6 pb-8"><div className="flex flex-col items-center justify-between gap-4 border-t border-white/[.07] pt-6 sm:flex-row"><a href="#home" className="flex items-center gap-2 text-xs font-bold text-slate-400"><Atom size={15} className="text-blue-400"/>Dibuat dengan rasa ingin tahu<span className="text-blue-400">✦</span></a><p className="mono text-[9px] tracking-[.1em] text-slate-600">© {new Date().getFullYear()} NAMA KAMU · ALL SYSTEMS NOMINAL</p><a href="#home" aria-label="Kembali ke atas" className="rounded-full border border-white/10 p-2 text-slate-400 transition hover:border-blue-400/30 hover:text-white"><ArrowDown className="rotate-180" size={14}/></a></div></footer>
+  </>
+}
+
+export default App
