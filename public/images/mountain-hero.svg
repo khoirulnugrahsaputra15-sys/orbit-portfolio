@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1050" fill="none">
+<defs>
+<linearGradient id="sky" x1="900" y1="0" x2="900" y2="1050" gradientUnits="userSpaceOnUse"><stop stop-color="#08111F"/><stop offset=".55" stop-color="#203B5A"/><stop offset="1" stop-color="#182B3D"/></linearGradient>
+<linearGradient id="mountain" x1="900" y1="240" x2="900" y2="970" gradientUnits="userSpaceOnUse"><stop stop-color="#A5B9CC"/><stop offset=".45" stop-color="#526D87"/><stop offset="1" stop-color="#111D2C"/></linearGradient>
+<radialGradient id="haze"><stop stop-color="#75A9DB" stop-opacity=".36"/><stop offset="1" stop-color="#75A9DB" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1800" height="1050" fill="url(#sky)"/><ellipse cx="900" cy="410" rx="880" ry="510" fill="url(#haze)"/>
+<g fill="#E8F0F8" fill-opacity=".65"><circle cx="270" cy="218" r="2"/><circle cx="515" cy="160" r="1.5"/><circle cx="1430" cy="190" r="1.5"/><circle cx="1170" cy="268" r="1"/><circle cx="900" cy="128" r="1.5"/></g>
+<path d="m0 703 190-181 135 104 212-267 137 173 160-263 197 263 168-183 230 291 155-126 216 190v346H0V703Z" fill="url(#mountain)"/>
+<path d="m402 359 135-267 137 173-73-39-42 23-24-39-38 48-31-19-32 53-32-12Zm272-90L834 6l197 263-87-53-46 30-42-43-46 48-42-22-34 39-32-15Zm533 71 168-183 230 291-103-70-54 34-61-42-38 34-60-41-37 21Z" fill="#DAE6F0" fill-opacity=".82"/>
+<path d="M0 805 215 619l123 94 194-224 173 212 176-200 182 208 139-179 171 175 126-112 201 182v275H0V805Z" fill="#182A3C"/>
+<path d="M0 915c216-101 348-95 536-25 186 70 313 16 460-31 179-57 398-64 804 57v134H0V915Z" fill="#0B1522"/>
+<g fill="#07111B"><path d="m90 942 48-151 49 151h-29l20 48H98l20-48H90Zm166 0 39-123 41 123h-24l16 38h-69l16-38h-19Zm147 4 48-153 49 153h-29l18 43h-82l18-43h-22Zm811-1 46-145 47 145h-27l17 42h-78l17-42h-22Zm172 2 40-128 41 128h-24l16 38h-69l16-38h-20Zm149 0 48-153 49 153h-29l18 43h-82l18-43h-22Z"/></g>
+</svg>
+
