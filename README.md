@@ -11,10 +11,11 @@ Portofolio personal satu halaman dengan React, Tailwind CSS, Framer Motion, dan 
 
 ## Personalisasi
 
-- Ganti **Nama Kamu**, program studi, kampus, tahun, pengalaman, jumlah statistik, email, dan akun sosial dengan informasi milikmu di `src/App.jsx`.
+- Nama dan foto profil sudah memakai data yang kamu kirim. Lengkapi program studi, kampus, tahun, pengalaman, email, dan akun sosial di `src/App.jsx`.
 - Ganti tautan `yourusername` untuk repository dan media sosial.
-- Ganti tautan bukti sertifikat pada bagian `certificates`.
-- Foto profil dan foto proyek menggunakan URL gambar Unsplash. Untuk menggunakan foto sendiri, letakkan file pada `public/` lalu ubah atribut `src` terkait.
+- Foto kedua sertifikat yang kamu kirim sudah ditampilkan di tab Certificates. Tambahkan detail atau bukti lain pada bagian `certificates`.
+- Foto profil dan kedua sertifikat tersimpan lokal di `public/images/`. Ganti file tersebut jika ingin memperbarui foto atau dokumen. Ilustrasi proyek Sistem Penanganan Cepat juga tersimpan lokal.
 - Form kontak membuka aplikasi email dan memakai alamat contoh `hello@example.com`; ubah ke email tujuanmu.
 
 Website ini menyediakan area untuk mencantumkan repository GitHub, sertifikat kompetensi, dan bukti kegiatan. Isinya perlu disesuaikan dengan dokumen pribadi yang benar.
+
