@@ -242,11 +242,10 @@ button { color: inherit; }
 .to-top { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(139,161,206,.17); border-radius: 50%; color: #96a6c3; transition: .2s; }
 .to-top svg { transform: rotate(180deg); }
 .to-top:hover { color: white; border-color: rgba(111,160,255,.5); background: rgba(44,103,237,.14); }
-.star-hunt { position: fixed; right: 19px; bottom: 18px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.hunt-message { padding: 6px 9px; border: 1px solid rgba(135,165,224,.12); border-radius: 9px; background: rgba(5,10,20,.75); color: #8492ab; font-size: 8px; opacity: .78; backdrop-filter: blur(9px); }
-.star-hunt button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid rgba(134,169,237,.2); border-radius: 999px; background: rgba(8,15,30,.8); color: #a9c6fb; box-shadow: 0 7px 25px rgba(0,0,0,.2),0 0 17px rgba(44,103,237,.1); font-family: 'DM Mono',monospace; font-size: 8px; cursor: pointer; backdrop-filter: blur(12px); transition: .2s; }
-.star-hunt button:hover { border-color: rgba(142,180,255,.55); transform: translateY(-2px); }
-.star-hunt button strong { padding: 3px 6px; border-radius: 999px; background: rgba(44,103,237,.15); color: #c6d9ff; font-weight: 500; }
+.star-hunt { position: fixed; right: 18px; bottom: 18px; z-index: 40; }
+.star-hunt button { position: relative; display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid rgba(134,169,237,.25); border-radius: 50%; background: rgba(8,15,30,.8); color: #b5d0ff; box-shadow: 0 7px 25px rgba(0,0,0,.2),0 0 17px rgba(44,103,237,.15); cursor: pointer; backdrop-filter: blur(12px); transition: .2s; }
+.star-hunt button:hover { border-color: rgba(142,180,255,.65); transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 25px rgba(0,0,0,.22),0 0 21px rgba(44,103,237,.25); }
+.star-hunt button strong { position: absolute; right: -4px; bottom: -3px; min-width: 19px; padding: 3px; border: 1px solid rgba(139,173,240,.28); border-radius: 999px; background: #101a2d; color: #c6d9ff; font-family: 'DM Mono',monospace; font-size: 7px; font-weight: 500; text-align: center; }
 
 :root[data-theme="light"] { color-scheme: light; --bg: #edf3ff; --panel: rgba(255,255,255,.8); --panel-strong: rgba(250,252,255,.96); --fg: #18243b; --muted: #52647f; --subtle: #6b7e9d; --line: rgba(69,101,160,.16); --blue-soft: #245bc8; }
 [data-theme="light"] body { color: var(--fg); background: var(--bg); }
@@ -281,7 +280,7 @@ button { color: inherit; }
 [data-theme="light"] .contact-form-card input:focus,[data-theme="light"] .contact-form-card textarea:focus { background: white; }
 [data-theme="light"] .contact-form-card label > span,[data-theme="light"] .contact-socials a { color: #415775; }
 [data-theme="light"] .story-footer,[data-theme="light"] .aside-index,[data-theme="light"] .hero-coordinate,[data-theme="light"] .stat-label,[data-theme="light"] .form-bottom p,[data-theme="light"] .site-footer > p { color: #7283a0; }
-[data-theme="light"] .float-chip,[data-theme="light"] .hunt-message,[data-theme="light"] .star-hunt button { color: #344a6b; background: rgba(255,255,255,.86); }
+[data-theme="light"] .float-chip,[data-theme="light"] .star-hunt button { color: #344a6b; background: rgba(255,255,255,.86); }
 [data-theme="light"] .contact-socials a:hover { color: #245bc8; }
 
 @media (max-width: 920px) {
@@ -378,8 +377,7 @@ button { color: inherit; }
   .site-footer { flex-wrap: wrap; padding: 16px 18px 22px; }
   .site-footer > p { flex: 1 0 100%; order: 3; justify-content: center; font-size: 6px; }
   .star-hunt { right: 9px; bottom: 10px; }
-  .hunt-message { display: none; }
-  .star-hunt button { gap: 5px; padding: 7px 8px; font-size: 7px; }
+  .star-hunt button { width: 35px; height: 35px; }
 }
 @media (max-width: 380px) {
   .nav-links a { padding-inline: 7px; font-size: 8px; }

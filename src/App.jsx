@@ -174,7 +174,7 @@ function App() {
 
     <footer className="site-footer"><a href="#home" className="footer-mark"><span>K</span><i>.</i> Khoirul Nugrah Saputra</a><p>© {new Date().getFullYear()} · DIBUAT DENGAN RASA INGIN TAHU <Sparkles size={11}/></p><a href="#home" aria-label="Kembali ke atas" className="to-top"><ArrowDown size={14}/></a></footer>
 
-    <div className="star-hunt" aria-live="polite"><span className="hunt-message">{starsCollected >= 5 ? 'Misi selesai! ✦' : 'Ada 5 bintang tersembunyi di halaman ini.'}</span><button onClick={() => setStarsCollected((count) => Math.min(count + 1, 5))} aria-label={`Mini misi bintang: ${starsCollected} dari 5`}><Sparkles size={15}/><span>BINTANG</span><strong>{starsCollected}/5</strong></button></div>
+    <div className="star-hunt" aria-live="polite"><button title={starsCollected >= 5 ? 'Misi selesai!' : 'Klik untuk mengumpulkan 5 bintang'} onClick={() => setStarsCollected((count) => Math.min(count + 1, 5))} aria-label={`Mini misi bintang: ${starsCollected} dari 5`}><Sparkles size={16}/><strong>{starsCollected}/5</strong></button></div>
   </>
 }
 
