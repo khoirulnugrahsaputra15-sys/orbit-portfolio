@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" fill="none">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1200" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#172748"/><stop offset="1" stop-color="#080E1C"/></linearGradient>
+<linearGradient id="line" x1="300" y1="490" x2="800" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#43C9FF"/><stop offset="1" stop-color="#6675FF"/></linearGradient>
+</defs>
+<rect width="1200" height="680" rx="30" fill="url(#bg)"/>
+<circle cx="1040" cy="90" r="190" fill="#2866ED" fill-opacity=".15"/><circle cx="190" cy="600" r="140" fill="#7A50DD" fill-opacity=".13"/>
+<rect x="42" y="38" width="1116" height="604" rx="22" fill="#0B1222" stroke="#6D8BCB" stroke-opacity=".3"/>
+<path d="M247 38v604" stroke="#263754"/>
+<circle cx="78" cy="82" r="17" fill="#2C67ED" fill-opacity=".25"/><path d="M71 82h14m-7-7v14" stroke="#91B6FF" stroke-width="2" stroke-linecap="round"/>
+<text x="105" y="88" fill="#F5F8FF" font-family="Arial,sans-serif" font-size="18" font-weight="700">HadirKu</text>
+<text x="69" y="137" fill="#7184A6" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">MENU SEKOLAH</text>
+<rect x="59" y="157" width="169" height="42" rx="11" fill="#2C67ED" fill-opacity=".22" stroke="#5595FF" stroke-opacity=".4"/>
+<rect x="72" y="170" width="14" height="14" rx="3" stroke="#9BBEFF" stroke-width="1.5"/><path d="M75 174h8m-8 4h8" stroke="#9BBEFF"/>
+<text x="98" y="182" fill="#E3ECFF" font-family="Arial,sans-serif" font-size="11" font-weight="700">Dashboard</text>
+<circle cx="79" cy="231" r="7" stroke="#7789A8" stroke-width="1.5"/><text x="98" y="235" fill="#8292AD" font-family="Arial,sans-serif" font-size="11">Data siswa</text>
+<rect x="72" y="260" width="14" height="13" rx="2" stroke="#7789A8"/><text x="98" y="272" fill="#8292AD" font-family="Arial,sans-serif" font-size="11">Presensi</text>
+<circle cx="79" cy="315" r="7" stroke="#7789A8"/><text x="98" y="319" fill="#8292AD" font-family="Arial,sans-serif" font-size="11">Rekap &amp; laporan</text>
+<text x="277" y="78" fill="#8FA3C7" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.8">MONITORING PRESENSI SISWA</text>
+<text x="277" y="111" fill="#F2F6FF" font-family="Arial,sans-serif" font-size="24" font-weight="700">Ringkasan Kehadiran</text>
+<text x="277" y="132" fill="#8796B0" font-family="Arial,sans-serif" font-size="10">Pantau presensi hari ini secara real-time.</text>
+<rect x="1000" y="61" width="133" height="34" rx="10" fill="#14233A" stroke="#304362"/><circle cx="1018" cy="78" r="4" fill="#46D69B"/><text x="1030" y="82" fill="#C7D4E9" font-family="Arial,sans-serif" font-size="9">Live · Hari ini</text>
+<g font-family="Arial,sans-serif">
+<rect x="277" y="157" width="195" height="100" rx="14" fill="#111C30" stroke="#283852"/><text x="294" y="181" fill="#8797B4" font-size="9">Total Siswa</text><text x="294" y="222" fill="#F5F8FF" font-size="29" font-weight="700">384</text><circle cx="438" cy="195" r="17" fill="#2C67ED" fill-opacity=".2"/><text x="294" y="241" fill="#5ED9A0" font-size="8">Data siswa terdaftar</text>
+<rect x="487" y="157" width="195" height="100" rx="14" fill="#111C30" stroke="#283852"/><text x="504" y="181" fill="#8797B4" font-size="9">Hadir Hari Ini</text><text x="504" y="222" fill="#F5F8FF" font-size="29" font-weight="700">342</text><circle cx="648" cy="195" r="17" fill="#16B978" fill-opacity=".2"/><path d="m641 195 5 5 10-11" stroke="#55DCA0" stroke-width="2"/><text x="504" y="241" fill="#5ED9A0" font-size="8">89% dari total siswa</text>
+<rect x="697" y="157" width="195" height="100" rx="14" fill="#111C30" stroke="#283852"/><text x="714" y="181" fill="#8797B4" font-size="9">Terlambat</text><text x="714" y="222" fill="#F5F8FF" font-size="29" font-weight="700">18</text><circle cx="858" cy="195" r="17" fill="#E8A73A" fill-opacity=".2"/><text x="714" y="241" fill="#F2C16D" font-size="8">Perlu tindak lanjut</text>
+<rect x="907" y="157" width="226" height="100" rx="14" fill="#111C30" stroke="#283852"/><text x="924" y="181" fill="#8797B4" font-size="9">Tidak Hadir</text><text x="924" y="222" fill="#F5F8FF" font-size="29" font-weight="700">24</text><circle cx="1098" cy="195" r="17" fill="#E85C7A" fill-opacity=".2"/><text x="924" y="241" fill="#FF8BA0" font-size="8">Izin, sakit, atau alfa</text>
+</g>
+<rect x="277" y="278" width="515" height="329" rx="16" fill="#101A2D" stroke="#293852"/>
+<text x="297" y="307" fill="#E5ECFA" font-family="Arial,sans-serif" font-size="12" font-weight="700">Tren Kehadiran Mingguan</text>
+<text x="297" y="326" fill="#8291AC" font-family="Arial,sans-serif" font-size="8">Persentase presensi · Senin–Jumat</text>
+<path d="M327 536h440M327 486h440M327 436h440M327 386h440" stroke="#283650" stroke-dasharray="3 6"/>
+<path d="M354 478c39-16 61-34 91-30s51-35 87-30 51 20 88-5 62-6 96-28 39-9 51-16v167H354V478Z" fill="#3978F5" fill-opacity=".12"/>
+<path d="M354 478c39-16 61-34 91-30s51-35 87-30 51 20 88-5 62-6 96-28 39-9 51-16" stroke="url(#line)" stroke-width="4" stroke-linecap="round"/>
+<text x="348" y="562" fill="#7889A6" font-family="Arial,sans-serif" font-size="8">Sen</text><text x="439" y="562" fill="#7889A6" font-family="Arial,sans-serif" font-size="8">Sel</text><text x="526" y="562" fill="#7889A6" font-family="Arial,sans-serif" font-size="8">Rab</text><text x="614" y="562" fill="#7889A6" font-family="Arial,sans-serif" font-size="8">Kam</text><text x="710" y="562" fill="#7889A6" font-family="Arial,sans-serif" font-size="8">Jum</text>
+<rect x="810" y="278" width="323" height="329" rx="16" fill="#101A2D" stroke="#293852"/>
+<text x="830" y="307" fill="#E5ECFA" font-family="Arial,sans-serif" font-size="12" font-weight="700">Aktivitas Terbaru</text>
+<rect x="830" y="328" width="283" height="79" rx="12" fill="#14233A"/><circle cx="851" cy="351" r="10" fill="#16B978" fill-opacity=".2"/><path d="M847 351h8m-4-4v8" stroke="#5BE0A3" stroke-width="1.4"/>
+<text x="869" y="350" fill="#E4ECFA" font-family="Arial,sans-serif" font-size="8" font-weight="700">Notifikasi WhatsApp terkirim</text><text x="845" y="375" fill="#96A7C2" font-family="Arial,sans-serif" font-size="8">Orang tua · Siswa hadir di sekolah</text><text x="845" y="393" fill="#5ED9A0" font-family="Arial,sans-serif" font-size="8">08.02 · Terkirim real-time</text>
+<rect x="830" y="418" width="283" height="79" rx="12" fill="#14233A"/><circle cx="851" cy="441" r="10" fill="#2C67ED" fill-opacity=".2"/><path d="M846 441h10m-5-5v10" stroke="#8BB3FF" stroke-width="1.3"/>
+<text x="869" y="440" fill="#E4ECFA" font-family="Arial,sans-serif" font-size="8" font-weight="700">Presensi berhasil dicatat</text><text x="845" y="465" fill="#96A7C2" font-family="Arial,sans-serif" font-size="8">XI RPL 1 · 32 siswa telah hadir</text><text x="845" y="483" fill="#8BB3FF" font-family="Arial,sans-serif" font-size="8">07.45 · Data tersinkron</text>
+<rect x="830" y="508" width="283" height="77" rx="12" fill="#101D2F" stroke="#2B405B"/><circle cx="851" cy="545" r="14" fill="#19B978"/><path d="M845 540c1 6 6 10 12 11l3-3-4-3-2 2-4-4 2-2-3-4-4 3Z" fill="#fff"/>
+<text x="876" y="542" fill="#DAE6F7" font-family="Arial,sans-serif" font-size="8" font-weight="700">WhatsApp terintegrasi</text><text x="876" y="558" fill="#8294AF" font-family="Arial,sans-serif" font-size="7">Pesan otomatis &amp; real-time</text>
+</svg>
