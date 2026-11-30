@@ -8,7 +8,7 @@ const tabs = [
   { id: 'Projects', label: 'Proyek', icon: Code2 },
   { id: 'Certificates', label: 'Sertifikat', icon: Layers3 },
   { id: 'Awards', label: 'Penghargaan', icon: Award },
-  { id: 'Tech Stack', label: 'Tech Stack', icon: Sparkles },
+  { id: 'Activities', label: 'Aktivitas', icon: Sparkles },
 ]
 const projects = [
   { title: 'Aplikasi Pencegahan dan Penanganan Kekerasan di Perguruan Tinggi', kind: 'Sistem Penanganan Cepat', image: 'images/fast-response-app.svg', description: 'Konsep aplikasi untuk mendukung pencegahan, pelaporan, dan penanganan awal kekerasan di lingkungan perguruan tinggi.', tags: ['Kampus Berdampak', 'Sistem Informasi'], link: '#kontak' },
@@ -20,8 +20,13 @@ const certificates = [
 const awards = [
   { title: 'Ketua Panitia Latihan Kader ke-XXI', issuer: 'HIMA Forka · Sertifikat Penghargaan', image: `${import.meta.env.BASE_URL}images/sertifikat-penghargaan-latihan-kader.png` },
 ]
-const technologies = [
-  { name: 'HTML5', type: 'Markup', icon: '5' }, { name: 'CSS', type: 'Styling', icon: '3' }, { name: 'JavaScript', type: 'Language', icon: 'JS' }, { name: 'Tailwind CSS', type: 'Styling', icon: '≈' }, { name: 'React', type: 'Frontend', icon: '⚛' }, { name: 'Vite', type: 'Tooling', icon: 'V' }, { name: 'Git & GitHub', type: 'Collaboration', icon: '⌘' }, { name: 'Figma', type: 'Design', icon: '◉' },
+const activities = [
+  { name: 'Membuat website', type: 'Pengembangan web', icon: '</>', description: 'Mengembangkan antarmuka menggunakan React dan merapikan detail tampilannya.' },
+  { name: 'Menyusun UI responsif', type: 'Tampilan web', icon: 'UI', description: 'Mengatur layout agar nyaman dipakai lewat layar laptop maupun ponsel.' },
+  { name: 'Mengerjakan ide sistem web', type: 'Proyek informatika', icon: 'WEB', description: 'Menyusun konsep sistem presensi siswa dan penanganan cepat di kampus.' },
+  { name: 'Belajar teknologi web', type: 'Pembelajaran mandiri', icon: 'JS', description: 'Mempraktikkan JavaScript, React, dan CSS melalui proyek yang dikerjakan.' },
+  { name: 'Mengelola proyek di GitHub', type: 'Dokumentasi kode', icon: 'GH', description: 'Menyimpan source code portofolio dan mengikuti perkembangan perubahan proyek.' },
+  { name: 'Aktif di organisasi kampus', type: 'Organisasi & kepanitiaan', icon: 'HM', description: 'Mengikuti kegiatan internal Himpunan Mahasiswa Informatika dan kepanitiaan.' },
 ]
 const education = [
   { date: '2024 — Sekarang', title: 'Informatika', place: 'Universitas Teknologi Digital Indonesia', icon: GraduationCap },
@@ -153,12 +158,12 @@ function App() {
       </section>
 
       <section id="portfolio" className="content-section portfolio-section">
-        <Reveal><SectionHeading number="02" eyebrow="RUANG UNTUK BERKARYA" title="Portofolio" note="Proyek, sertifikat, dan teknologi yang saya pelajari. Pilih kategori untuk menjelajahi karya."/></Reveal>
+        <Reveal><SectionHeading number="02" eyebrow="RUANG UNTUK BERKARYA" title="Portofolio" note="Proyek, sertifikat, penghargaan, dan aktivitas yang saya jalani dalam pembelajaran serta kegiatan kampus."/></Reveal>
         <Reveal delay={.06} className="portfolio-tabs" role="tablist" aria-label="Kategori portofolio">{tabs.map(({ id, label, icon: Icon }) => <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={tab === id ? 'selected' : ''}><Icon size={14}/><span>{label}</span>{tab === id && <i/>}</button>)}</Reveal>
         <AnimatePresence mode="wait"><motion.div key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .24 }} className="portfolio-content">
           {tab === 'Projects' && <div className="project-grid">{projects.map((project, index) => <motion.article key={project.title} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .07 }} className="project-card glass-panel"><div className="project-image"><img src={`${import.meta.env.BASE_URL}${project.image}`} alt={`Ilustrasi ${project.title}`} loading="lazy"/><span className="project-counter">0{index + 1} / 0{projects.length}</span><span className="project-open"><ArrowUpRight size={17}/></span></div><div className="project-details"><p className="eyebrow">{project.kind}</p><h3>{project.title}</h3><p className="project-description">{project.description}</p><div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><a href={project.link} className="project-ask">Tanyakan tentang proyek <ArrowRight size={13}/></a></div></motion.article>)}</div>}
           {(tab === 'Certificates' || tab === 'Awards') && <div className="credential-grid">{(tab === 'Certificates' ? certificates : awards).map(({ title, issuer, image }, index) => <a key={title} href={image} target="_blank" rel="noreferrer" className="credential-card glass-panel"><div className="credential-image"><img src={image} alt={title} loading="lazy"/><span className="credential-number">0{index + 1}</span><span className="credential-view">Lihat bukti <ArrowUpRight size={13}/></span></div><div className="credential-details"><span className="eyebrow">{tab === 'Certificates' ? 'SERTIFIKAT KEGIATAN' : 'PENGHARGAAN ORGANISASI'}</span><h3>{title}</h3><p>{issuer}</p></div></a>)}</div>}
-          {tab === 'Tech Stack' && <div className="tech-grid">{technologies.map(({ name, type, icon }, index) => <motion.div key={name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .04 }} className="tech-card glass-panel"><span className={`tech-icon tech-icon-${index}`}>{icon}</span><span className="tech-info"><strong>{name}</strong><small>{type}</small></span><Check size={13} className="tech-check"/></motion.div>)}</div>}
+          {tab === 'Activities' && <div className="activity-grid">{activities.map(({ name, type, icon, description }, index) => <motion.article key={name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .04 }} className="activity-card glass-panel"><span className={`activity-icon activity-icon-${index}`}>{icon}</span><div className="activity-copy"><small>{type}</small><h3>{name}</h3><p>{description}</p></div><ArrowUpRight size={14} className="activity-arrow"/></motion.article>)}</div>}
         </motion.div></AnimatePresence>
         <Reveal delay={.12} className="github-banner"><div className="github-banner-icon"><Github size={19}/></div><div><h3>Lihat aktivitas terbaru saya</h3><p>Ikuti perkembangan proyek dan kegiatan melalui GitHub.</p></div><a href="https://github.com/khoirulnugrahsaputra15-sys" target="_blank" rel="noreferrer">Kunjungi GitHub <ExternalLink size={13}/></a></Reveal>
       </section>
